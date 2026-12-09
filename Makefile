@@ -26,7 +26,7 @@ ALL_OBJS    := $(ASM_OBJS) $(C_OBJS)
 NASMFLAGS   := -f bin -I boot/x86_64/
 ASMFLAGS    := -f elf32
 TARGET      := --target=i386-unknown-none-elf
-CFLAGS      := $(TARGET) -ffreestanding -fno-pie -fno-stack-protector -nostdlib -Wall -Wextra -O2 -I$(SRC_DIRS)
+CFLAGS      := $(TARGET) -ffreestanding -fno-pie -fno-stack-protector -mno-sse -mno-mmx -msoft-float -nostdlib -Wall -Wextra -O2 -I$(SRC_DIRS)
 LDFLAGS     := -m elf_i386 -T $(LINKER_LD) --nostdlib
 
 QEMU_LOG := $(BUILD_DIR)/qemu.log
@@ -61,4 +61,4 @@ clean:
 	rm -rf $(BUILD_DIR)
 
 run: install
-	qemu-system-i386 -fda $(DISK_IMG) -d int,cpu_reset,guest_errors -D $(QEMU_LOG)
+	qemu-system-i386 -hda $(DISK_IMG) -d int,cpu_reset,guest_errors -D $(QEMU_LOG)

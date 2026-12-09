@@ -3,24 +3,40 @@ gdt_start: ; don't remove the labels, they're needed to compute sizes and jumps
     dd 0x0 ; 4 byte
     dd 0x0 ; 4 byte
 
-; GDT for code segment. base = 0x00000000, length = 0xfffff
-; for flags, refer to os-dev.pdf document, page 36
-gdt_code: 
+; 0x08: 32-bit code segment. base = 0x00000000, length = 4GB
+gdt_code:
     dw 0xffff    ; segment length, bits 0-15
     dw 0x0       ; segment base, bits 0-15
     db 0x0       ; segment base, bits 16-23
     db 10011010b ; flags (8 bits)
-    db 11001111b ; flags (4 bits) + segment length, bits 16-19
+    db 11001111b ; D/B=1 (32-bit), G=1 (4KB) + limit 16-19
     db 0x0       ; segment base, bits 24-31
 
-; GDT for data segment. base and length identical to code segment
-; some flags changed, again, refer to os-dev.pdf
+; 0x10: 32-bit data segment. base = 0x00000000, length = 4GB
 gdt_data:
     dw 0xffff
     dw 0x0
     db 0x0
     db 10010010b
-    db 11001111b
+    db 11001111b ; D/B=1 (32-bit), G=1 (4KB) + limit 16-19
+    db 0x0
+
+; 0x18: 16-bit code segment for real-mode trampoline. base = 0x00000000, limit = 64KB
+gdt_code16:
+    dw 0xffff
+    dw 0x0
+    db 0x0
+    db 10011010b
+    db 00000000b ; D/B=0 (16-bit), G=0 (1B), limit 16-19 = 0
+    db 0x0
+
+; 0x20: 16-bit data segment for real-mode trampoline. base = 0x00000000, limit = 64KB
+gdt_data16:
+    dw 0xffff
+    dw 0x0
+    db 0x0
+    db 10010010b
+    db 00000000b ; D/B=0 (16-bit), G=0 (1B), limit 16-19 = 0
     db 0x0
 
 gdt_end:

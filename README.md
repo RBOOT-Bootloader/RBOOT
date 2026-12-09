@@ -1,27 +1,43 @@
 # RBOOT
 
-A lightweight bootloader in Rust.
+RBOOT is a small BIOS (and UEFI in the future) bootloader written in NASM, C and Rust. Built for fun.
 
-## How to Build and Run
+## Requirements to compile 
 
-1. Install Rust from the official [Rust website](https://rust-lang.org/tools/install/).
-2. Install the UEFI target and `cargo-make`:
+- GNU Make
+- NASM
+- Clang
+- GNU binutils (`ld` and `objcopy`)
+- QEMU (`qemu-system-i386`) to run the image
 
-   ```
-   rustup target add x86_64-unknown-uefi
-   cargo install cargo-make
-   ```
+## Build and run
 
-3. Build the project:
+Build the bootloader:
 
-   ```
-   cargo make build
-   ```
+```sh
+make
+```
 
-4. Run it in QEMU:
+Create the raw disk image and launch it in QEMU:
 
-   ```
-   cargo make run-qemu
-   ```
+```sh
+make run
+```
 
-   This requires `qemu-system-x86_64` and an internet connection to download OVMF firmware.
+The build outputs are placed under `build/`.
+
+Remove generated build files:
+
+```sh
+make clean
+```
+
+## Project layout
+
+- `boot/x86_64/` - BIOS boot sector, second stage, and GDT definitions
+- `core/` - the bootloader's core.
+
+## Credits
+
+See [CREDITS.md](CREDITS.md) for projects and resources that helped shape the code.
+

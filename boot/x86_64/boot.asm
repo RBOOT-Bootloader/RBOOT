@@ -129,6 +129,9 @@ pm32:
     mov ax, 0x0720
     rep stosw
 
+    xor eax, eax
+    mov al, byte [BOOT_DRIVE]
+    push eax
     jmp CODE_SEG:0x8000
 
 bits 16
