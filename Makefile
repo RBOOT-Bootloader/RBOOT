@@ -12,7 +12,7 @@ LINKER_LD   := linker.ld
 BUILD_DIR   := build
 DISK_IMG    := $(BUILD_DIR)/disk/disk.img
 
-RBOOT_BOOT  := $(BUILD_DIR)/boot/x86_64/rboot-boot.bin
+RBOOT_BIOS  := $(BUILD_DIR)/boot/x86_64/rboot_bios.bin
 RBOOT_ELF   := $(BUILD_DIR)/core/rboot.elf
 RBOOT_BIN   := $(BUILD_DIR)/core/rboot.bin
 
@@ -33,9 +33,9 @@ QEMU_LOG := $(BUILD_DIR)/qemu.log
 
 .PHONY: all install clean run
 
-all: $(RBOOT_BOOT) $(RBOOT_BIN)
+all: $(RBOOT_BIOS) $(RBOOT_BIN)
 
-$(RBOOT_BOOT): $(BOOT_ASM) $(BOOT_INC)
+$(RBOOT_BIOS): $(BOOT_ASM) $(BOOT_INC)
 	@mkdir -p $(dir $@)
 	$(NASM) $(NASMFLAGS) $< -o $@
 
@@ -55,7 +55,7 @@ $(RBOOT_BIN): $(RBOOT_ELF)
 	$(OBJCOPY) -O binary $< $@
 
 install: all $(INSTALL_SH)
-	$(INSTALL_SH) "$(RBOOT_BOOT)" "$(RBOOT_BIN)" "$(DISK_IMG)" 2880 2
+	$(INSTALL_SH) "$(RBOOT_BIOS)" "$(RBOOT_BIN)" "$(DISK_IMG)" 2880 2
 
 clean:
 	rm -rf $(BUILD_DIR)
