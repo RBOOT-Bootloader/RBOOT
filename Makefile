@@ -2,6 +2,7 @@ NASM        ?= nasm
 CLANG       ?= clang
 LD          ?= ld
 OBJCOPY     ?= objcopy
+CARGO       ?= cargo
 INSTALL_SH  := ./install_disk.sh
 
 SRC_DIRS    := core
@@ -15,13 +16,16 @@ DISK_IMG    := $(BUILD_DIR)/disk/disk.img
 RBOOT_BIOS  := $(BUILD_DIR)/boot/x86_64/rboot_bios.bin
 RBOOT_ELF   := $(BUILD_DIR)/core/rboot.elf
 RBOOT_BIN   := $(BUILD_DIR)/core/rboot.bin
+RUST_MANIFEST := Cargo.toml
+RUST_SRCS   := $(shell find core -type f -name '*.rs' 2>/dev/null)
+RUST_LIB    := $(BUILD_DIR)/rust/i686-unknown-none/release/librboot.a
 
 C_SRCS      := $(shell find $(SRC_DIRS) -type f -name '*.c' 2>/dev/null)
 ASM_SRCS    := $(shell find $(SRC_DIRS) -type f -name '*.asm' 2>/dev/null)
 
 C_OBJS      := $(patsubst %.c,$(BUILD_DIR)/%.o,$(C_SRCS))
 ASM_OBJS    := $(patsubst %.asm,$(BUILD_DIR)/%.o,$(ASM_SRCS))
-ALL_OBJS    := $(ASM_OBJS) $(C_OBJS)
+ALL_OBJS    := $(ASM_OBJS) $(C_OBJS) $(RUST_LIB)
 
 NASMFLAGS   := -f bin -I boot/x86_64/
 ASMFLAGS    := -f elf32
@@ -46,6 +50,10 @@ $(BUILD_DIR)/%.o: %.c
 $(BUILD_DIR)/%.o: %.asm
 	@mkdir -p $(dir $@)
 	$(NASM) $(ASMFLAGS) $< -o $@
+
+$(RUST_LIB): $(RUST_MANIFEST) $(RUST_SRCS)
+	@mkdir -p $(dir $@)
+	CARGO_TARGET_DIR=$(abspath $(BUILD_DIR)/rust) $(CARGO) +nightly build -Z build-std=core --manifest-path $(RUST_MANIFEST) --target i686-unknown-none --release
 
 $(RBOOT_ELF): $(ALL_OBJS) $(LINKER_LD)
 	@mkdir -p $(dir $@)

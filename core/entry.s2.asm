@@ -1,11 +1,6 @@
-mov eax, [esp]
-    push eax
-    call main
-    add esp, 4
-
 section .text.boot
 global _start
-extern main
+extern start
 
 bits 16
 _start:
@@ -63,7 +58,7 @@ pm32:
     xor eax, eax
     mov al, byte [BOOT_DRIVE]
     push eax
-    call main
+    call start
     add esp, 4
 .hang:
     cli
