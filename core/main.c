@@ -1,5 +1,4 @@
 #include <stdint.h>
-#include "screen/vga.h"
 
 void main(uint8_t boot_drive);
 
