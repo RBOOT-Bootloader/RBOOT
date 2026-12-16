@@ -13,6 +13,7 @@ BUILD_DIR   := build
 BOOT_BIN    := $(BUILD_DIR)/boot-bios.bin
 CORE_BIN    := $(BUILD_DIR)/core/rboot.bin
 DISK_IMG    := $(BUILD_DIR)/disk.img
+DISK_SCRIPT := tools/make_disk.sh
 QEMU_LOG    := $(BUILD_DIR)/qemu.log
 
 RUST_DIR    := $(BUILD_DIR)/rust
@@ -60,12 +61,8 @@ $(CORE_BIN): $(ASM_OBJS) rust_lib $(LINKER_LD)
 		-o $@
 	@echo "Built $@"
 
-$(DISK_IMG): $(BOOT_BIN) $(CORE_BIN) Makefile
-	@mkdir -p $(dir $@)
-	dd if=/dev/zero of=$@ bs=512 count=2880 status=none
-	dd if=$(BOOT_BIN) of=$@ bs=512 conv=notrunc status=none
-	dd if=$(CORE_BIN) of=$@ bs=512 seek=2 conv=notrunc status=none
-	@echo "Built $@"
+$(DISK_IMG): $(BOOT_BIN) $(CORE_BIN) $(DISK_SCRIPT)
+	$(SHELL) $(DISK_SCRIPT) "$(BOOT_BIN)" "$(CORE_BIN)" "$@"
 
 run: $(DISK_IMG)
 	qemu-system-x86_64 \
