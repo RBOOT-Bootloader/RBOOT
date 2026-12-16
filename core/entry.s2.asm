@@ -1,4 +1,4 @@
-section .text._init
+section .text.boot
 global _init
 extern main
 

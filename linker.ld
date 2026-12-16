@@ -5,7 +5,7 @@ SECTIONS
     . = 0x8000;
 
     .text : {
-        *(.text._init)
+        *(.text.boot)
         *(.text .text.*)
     }
 
