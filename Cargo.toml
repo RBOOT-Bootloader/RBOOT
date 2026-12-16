@@ -1,0 +1,19 @@
+[package]
+name = "RBOOT"
+version = "0.1.0"
+edition = "2021"
+
+[profile.dev]
+panic = "abort"
+
+[lib]
+path = "core/main.rs"
+crate-type = ["staticlib"]
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = "z"
+
+[dependencies]
+bit_field = "0.10.4"

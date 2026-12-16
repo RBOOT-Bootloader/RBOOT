@@ -1,6 +1,6 @@
 # RBOOT
 
-RBOOT is a small BIOS (and UEFI in the future) bootloader written in NASM, C and Rust. Built for fun.
+RBOOT is a small BIOS (and UEFI in the future) bootloader written in NASM and Rust. Built for fun.
 
 ## Credits
 
