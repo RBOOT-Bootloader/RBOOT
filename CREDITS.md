@@ -10,4 +10,4 @@ Parts of this project's code were created with the help of these resources:
 
 ## Wikis:
 
-### [wiki.osdev.org](http://wiki.osdev.org/)
+### [https://os-dev.wiki/](https://os-dev.wiki/)
